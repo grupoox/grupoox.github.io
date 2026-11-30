@@ -1,17 +1,21 @@
+{% assign img_padrao = site.img %}{% if site.festivo.ativo and site.festivo.imagem.size > 0 %}{% assign img_padrao = site.festivo.imagem %}{% endif %}
+{% assign favicon = "https://www.souox.com/favicon.png" %}{% if site.festivo.ativo and site.festivo.favicon.size > 0 %}{% assign favicon = site.festivo.favicon %}{% endif %}
 <title> {% if page.title %} {{ page.title }} {% else %} {{ site.title }} {% endif %} </title>
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 <meta name="keywords" content="GRUPO OX, arla 32, o que é arla 32, para que serve o arla 32, como funciona o arla 32, arla 32 preço, arla 32 caminhões diesel, arla 32 iso 22241, fornecedor de arla 32">
-<meta name="image" content="{% if page.img %}{{ page.img }}{% else %}{{ site.img }}{% endif %}">
+<meta name="image" content="{% if page.img %}{{ page.img }}{% else %}{{ img_padrao }}{% endif %}">
 <meta name="author" content="GRUPO OX">
 <link rel="alternate" type="application/rss+xml" title="GRUPO OX - Feed" href="https://www.souox.com/feed.xml" />
 <link rel="alternate" type="application/rss+xml" title="GRUPO OX - FeedBurner" href="https://feeds.feedburner.com/souox" />
 
+<!-- Conteúdo para agentes de IA (llmstxt.org) -->
+<link rel="alternate" type="text/plain" title="GRUPO OX - LLMs" href="https://www.souox.com/llms.txt" />
 <!-- Meta básica -->
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="thumbnail" content="{% if page.img %}{{ page.img }}{% else %}{{ site.img }}{% endif %}">
+<meta name="thumbnail" content="{% if page.img %}{{ page.img }}{% else %}{{ img_padrao }}{% endif %}">
 
 <!-- Canonical -->
 <link rel="canonical" href="https://www.souox.com{{ page.url }}">
@@ -23,7 +27,7 @@
 <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 <meta property="og:url" content="https://www.souox.com{{ page.url }}">
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
-<meta property="og:image" content="{% if page.img %}{{ page.img }}{% else %}{{ site.img }}{% endif %}">
+<meta property="og:image" content="{% if page.img %}{{ page.img }}{% else %}{{ img_padrao }}{% endif %}">
 {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}" />{% endif %}
 
 <meta property="article:section" content="industria" />
@@ -56,15 +60,15 @@
 <meta name="twitter:creator" content="@geanramos" />
 <meta name="twitter:domain" content="souox.com" />
 <meta name="twitter:url" content="https://www.souox.com{{ page.url }}">
-<meta name="twitter:image:src" content="{% if page.img %}{{ page.img }}{% else %}{{ site.img }}{% endif %}">
+<meta name="twitter:image:src" content="{% if page.img %}{{ page.img }}{% else %}{{ img_padrao }}{% endif %}">
 <meta name="twitter:image:alt" content="{{ site.title }}">
 
 <!-- Ícones e temas -->
-<link rel="apple-touch-icon-precomposed" sizes="144x144" href="https://www.souox.com/favicon.png?resize=144,144">
-<link rel="apple-touch-icon-precomposed" sizes="114x114" href="https://www.souox.com/favicon.png?resize=114,114">
-<link rel="apple-touch-icon-precomposed" sizes="72x72" href="https://www.souox.com/favicon.png?resize=72,72">
-<link rel="apple-touch-icon-precomposed" href="https://www.souox.com/favicon.png">
-<link rel="shortcut icon" href="https://www.souox.com/favicon.png">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ favicon }}?resize=144,144">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ favicon }}?resize=114,114">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ favicon }}?resize=72,72">
+<link rel="apple-touch-icon-precomposed" href="{{ favicon }}">
+<link rel="shortcut icon" href="{{ favicon }}">
 
 <meta name="theme-color" content="#000c1f">
 <meta name="msapplication-navbutton-color" content="#000c1f">

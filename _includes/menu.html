@@ -1,10 +1,11 @@
-  <section data-bs-version="5.1" class="menu menu2 cid-v9JxR6o3qO" once="menu" id="menu2-v">    
+{% include festivo.html %}
+  <section data-bs-version="5.1" class="menu menu2 cid-v9JxR6o3qO" once="menu" id="menu2-v">
     <nav class="navbar navbar-dropdown navbar-fixed-top navbar-expand-lg">
         <div class="container">
             <div class="navbar-brand">
                 <span class="navbar-logo">
                     <a href="{{ site.url }}">
-                        <img src="https://i1.wp.com/www.souox.com/assets/images/logoox.png" alt="GRUPO OX" style="height: 3rem;">
+                        {% if site.festivo.ativo and site.festivo.logo.size > 0 %}<img src="{{ site.festivo.logo }}" alt="GRUPO OX - Boas Festas" style="height: 3rem;">{% else %}<img src="https://i1.wp.com/www.souox.com/assets/images/logoox.png" alt="GRUPO OX" style="height: 3rem;">{% endif %}
                     </a>
                 </span>
             </div>

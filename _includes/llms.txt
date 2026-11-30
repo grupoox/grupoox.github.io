@@ -1,0 +1,50 @@
+# Grupo OX
+
+> Grupo OX (OX INDÚSTRIA DE PRODUTOS QUÍMICOS LTDA, CNPJ 33.029.366/0001-42) é uma indústria brasileira de produtos químicos sediada em Castanhal/PA, especialista na fabricação de Arla 32 (certificação Inmetro e ISO 22241), com linhas de aditivos automotivos, fluidos de arrefecimento, água desmineralizada e produtos de limpeza. Fabrica Arla 32 para grandes operações como Petrobras e postos das bandeiras Ipiranga e Shell.
+
+O Grupo OX nasceu com a missão de desenvolver soluções que impulsionam o mercado e respeitam o meio ambiente. Qualidade é inegociável e a sustentabilidade é o único caminho para o futuro. Todo o conteúdo do site está em português do Brasil.
+
+Marcas do grupo:
+
+- **OX Embalagens**: desenvolvimento e fornecimento de embalagens plásticas para os produtos do Grupo OX e parceiros.
+- **OX Auto**: linha automotiva — aditivos, fluidos e soluções para veículos leves e pesados.
+- **OX Clean**: produtos de limpeza de alta performance para uso doméstico e profissional.
+- **OX Imports**: importação e distribuição de produtos e insumos.
+
+Contato e orçamentos:
+
+- Endereço: Rua Dois, nº 69 - Titanlândia, Castanhal/PA, CEP 68741-492, Brasil
+- E-mail: sac@souox.com
+- Telefone: +55 (91) 3712-0031
+- WhatsApp: +55 (91) 9180-8585 — {{ site.url }}/zap
+- Solicitar orçamento: {{ site.url }}/maik
+
+{% assign produtos = "arla-ox-32,arla-ox-40,agua-desmineralizada-ox,radox-pronto-para-uso,radox-concentrado,disox,gasox,octane-booster,ox-clean-limpa-para-brisa,detergente-ox-clean" | split: "," -%}
+## Produtos
+
+- [Arla OX 32]({{ site.url }}/arla-ox-32): Agente redutor líquido para motores diesel com sistema SCR, embalagens de 5L, 20L e IBC 1.000L. Certificado Inmetro e ISO 22241, alta pureza.
+- [Arla OX 40]({{ site.url }}/arla-ox-40): Solução de ureia de alta pureza para sistemas SCR marítimos (IBC 1.000L), em conformidade com IMO e MARPOL Anexo VI.
+- [Água Desmineralizada OX]({{ site.url }}/agua-desmineralizada-ox): 1L, 5L e 20L, para baterias, radiadores, ferros a vapor e processos industriais.
+- [Radox Pronto para Uso]({{ site.url }}/radox-pronto-para-uso): Fluido de arrefecimento de 1L, 20L e 1.000L que dispensa diluição; protege contra corrosão e superaquecimento.
+- [Radox Concentrado]({{ site.url }}/radox-concentrado): Aditivo para radiador concentrado (1L), com diluição flexível.
+- [Disox]({{ site.url }}/disox): Aditivo para diesel (200ml) que melhora a combustão e limpa o sistema de injeção.
+- [Gasox]({{ site.url }}/gasox): Aditivo para gasolina (200ml) que melhora a combustão e limpa o sistema de injeção.
+- [OX Octane Booster]({{ site.url }}/octane-booster): Aumentador de octanagem (200ml) para mais desempenho e resposta na aceleração.
+- [OX Clean Limpa Para-brisa]({{ site.url }}/ox-clean-limpa-para-brisa): Limpa para-brisa concentrado (100ml) para diluição no reservatório.
+- [Detergente OX Clean]({{ site.url }}/detergente-ox-clean): Detergente concentrado 5L nas fragrâncias maçã, limão, coco e neutro.
+
+## Artigos e notícias
+{% for post in site.posts %}{% if post.layout == "page" %}{% continue %}{% endif %}{% if produtos contains post.slug %}{% continue %}{% endif %}
+- [{{ post.title | strip }}]({{ site.url }}{{ post.url }}): {{ post.description | strip_newlines | strip }} ({{ post.date | date: "%Y-%m-%d" }}){% endfor %}
+
+## Páginas do site
+
+- [Página inicial]({{ site.url }}/): Apresentação do Grupo OX, marcas e catálogo de produtos.
+- [Blog]({{ site.url }}/blog.html): Publicações mais recentes.
+- [Arquivo]({{ site.url }}/arquivos.html): Lista completa de publicações.
+
+## Optional
+{% for post in site.posts %}{% if post.layout == "page" %}
+- [{{ post.title | remove: "📵" | remove: "🍪" | remove: "🔐" | strip }}]({{ site.url }}{{ post.url }}){% endif %}{% endfor %}
+- [Feed RSS]({{ site.url }}/feed.xml): Feed com as publicações do site.
+- [Sitemap]({{ site.url }}/sitemap.xml): Mapa de todas as URLs do site.

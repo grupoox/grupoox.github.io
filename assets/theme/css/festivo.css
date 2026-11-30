@@ -1,0 +1,222 @@
+/* Tema de fim de ano — ativado por site.festivo.ativo no _config.yml */
+:root {
+  --festa-ouro: #d4af37;
+  --festa-ouro-claro: #ffd54a;
+  --festa-vermelho: #c8102e;
+  --festa-vermelho-escuro: #7a0a1c;
+}
+
+/* ---------- Faixa no topo ---------- */
+#festa-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .5rem 2.75rem;
+  min-height: 38px;
+  background: linear-gradient(90deg, var(--festa-vermelho-escuro), var(--festa-vermelho) 50%, var(--festa-vermelho-escuro));
+  border-bottom: 2px solid var(--festa-ouro);
+  color: #fff;
+  font-family: "Exo 2", sans-serif;
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: .2px;
+}
+#festa-bar[hidden] { display: none; }
+#festa-bar .festa-msg { text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+#festa-bar .festa-fechar {
+  position: absolute;
+  right: .5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: .8;
+}
+#festa-bar .festa-fechar:hover,
+#festa-bar .festa-fechar:focus-visible { opacity: 1; background: rgba(255, 255, 255, .15); }
+@media (max-width: 575px) {
+  #festa-bar { font-size: .82rem; padding: .45rem 2.5rem .45rem 1rem; }
+}
+
+/* O menu fixo desce junto com a faixa (o JS ajusta o "top") */
+.festa-on .cid-v9JxR6o3qO nav.navbar {
+  transition-property: background-color, min-height, box-shadow, border-color, padding;
+}
+
+/* ---------- Pisca-pisca sob o menu ---------- */
+.festa-on .cid-v9JxR6o3qO nav.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 10px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--festa-ouro-claro) 0 2.5px, transparent 3.5px) 0 50% / 48px 10px repeat-x,
+    radial-gradient(circle, #ff3b3b 0 2.5px, transparent 3.5px) 16px 50% / 48px 10px repeat-x,
+    radial-gradient(circle, #2ecc71 0 2.5px, transparent 3.5px) 32px 50% / 48px 10px repeat-x;
+  filter: drop-shadow(0 0 3px rgba(255, 213, 74, .8));
+  animation: festa-pisca 1.6s ease-in-out infinite alternate;
+}
+@keyframes festa-pisca {
+  from { opacity: .45; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Toques dourados ---------- */
+.festa-on .mbr-section-title strong::after {
+  content: "\2726";
+  display: inline-block;
+  margin-left: .35em;
+  color: var(--festa-ouro);
+  font-size: .55em;
+  vertical-align: middle;
+  transform: translateY(-.1em);
+}
+.festa-on .btn-primary {
+  box-shadow: 0 0 0 2px var(--festa-ouro) !important;
+}
+.festa-on .btn-primary:hover,
+.festa-on .btn-primary:focus-visible {
+  box-shadow: 0 0 0 2px var(--festa-ouro-claro), 0 0 14px rgba(255, 213, 74, .55) !important;
+}
+
+/* ---------- Enfeite nos produtos (etiqueta de presente) ---------- */
+.festa-on #produtos .image-wrapper { position: relative; }
+.festa-on #produtos .image-wrapper::after {
+  content: "\2726";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--festa-vermelho);
+  color: var(--festa-ouro-claro);
+  font-size: 14px;
+  box-shadow: 0 0 0 2px var(--festa-ouro), 0 2px 6px rgba(0, 0, 0, .25);
+  pointer-events: none;
+}
+
+/* ---------- Neve / brilhos ---------- */
+#festa-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999; /* abaixo do menu (1000) e do botão de QR (9999) */
+}
+
+/* ---------- Trenó do Papai Noel atravessando a tela ---------- */
+#festa-treno {
+  position: fixed;
+  top: 22vh;
+  left: 0;
+  width: 300px;
+  pointer-events: none;
+  z-index: 998;
+  transform: translateX(-340px);
+  animation: festa-voo 32s linear 2s infinite;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+}
+#festa-treno svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Atravessa em ~14s e some por ~18s antes de passar de novo */
+@keyframes festa-voo {
+  0%   { transform: translate(-340px, 40px) rotate(-5deg); }
+  22%  { transform: translate(calc(50vw - 150px), -10px) rotate(-3deg); }
+  44%  { transform: translate(calc(100vw + 40px), -50px) rotate(-6deg); }
+  100% { transform: translate(calc(100vw + 40px), -50px) rotate(-6deg); }
+}
+.festa-galope { animation: festa-galope .45s ease-in-out infinite alternate; }
+@keyframes festa-galope {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
+}
+.festa-rastro { animation: festa-brilho .6s ease-in-out infinite alternate; }
+@keyframes festa-brilho {
+  from { opacity: .35; }
+  to   { opacity: 1; }
+}
+@media (max-width: 767px) {
+  #festa-treno { width: 190px; top: 16vh; }
+}
+
+/* Player invisível da música (é um <video> só para poder iniciar no mudo) */
+#festa-musica {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Botão da música (logo acima da elfa, centralizado com ela) ---------- */
+#festa-som {
+  position: fixed;
+  left: 63px;    /* 12px da elfa + (150px - 48px) / 2 */
+  bottom: 170px; /* 12px + 150px da elfa + 8px de folga */
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--festa-ouro);
+  border-radius: 50%;
+  background: var(--festa-vermelho);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  transition: transform .2s;
+}
+#festa-som:hover,
+#festa-som:focus-visible { transform: scale(1.08); }
+/* Pulsa sempre, para chamar atenção — mesmo com a música parada ou no mudo */
+#festa-som { animation: festa-pulso 1.8s ease-in-out infinite; }
+@keyframes festa-pulso {
+  0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, .35), 0 0 0 0 rgba(255, 213, 74, .55); }
+  50%      { box-shadow: 0 4px 12px rgba(0, 0, 0, .35), 0 0 0 8px rgba(255, 213, 74, 0); }
+}
+
+/* ---------- Elfa dançante (canto inferior esquerdo) ---------- */
+#festa-elfa {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 998;
+}
+@media (max-width: 767px) {
+  #festa-elfa { width: 120px; height: 120px; left: 6px; bottom: 6px; }
+  #festa-som { width: 40px; height: 40px; font-size: 15px; left: 46px; bottom: 132px; } /* acima da elfa menor do celular */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festa-on .cid-v9JxR6o3qO nav.navbar::after { animation: none; opacity: 1; }
+  #festa-canvas, #festa-treno, #festa-elfa { display: none; }
+  #festa-som { animation: none; }
+}

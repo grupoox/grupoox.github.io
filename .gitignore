@@ -1,0 +1,9 @@
+# Saída e cache do Jekyll (o GitHub Pages gera o site sozinho)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Específicos do ambiente local
+Gemfile.lock
+CLAUDE.md

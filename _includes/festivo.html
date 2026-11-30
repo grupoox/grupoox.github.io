@@ -1,0 +1,243 @@
+{% if site.festivo.ativo %}
+<div id="festa-bar" role="region" aria-label="Mensagem de fim de ano">
+  <span class="festa-msg">{{ site.festivo.mensagem }}</span>
+  <button type="button" class="festa-fechar" aria-label="Fechar mensagem">&times;</button>
+</div>
+<canvas id="festa-canvas" aria-hidden="true"></canvas>
+{% if site.festivo.musica.size > 0 %}{% unless page.url contains "canais" %}
+<!-- <video> em vez de <audio>: o Chrome só deixa iniciar no mudo, sem clique, em elementos de vídeo. -->
+<video id="festa-musica" src="{{ site.festivo.musica }}" loop preload="auto" muted playsinline aria-hidden="true" tabindex="-1"></video>
+<button type="button" id="festa-som" aria-label="Ligar música" title="Ligar música"><i class="fas fa-volume-mute" aria-hidden="true"></i></button>
+<script>
+(function () {
+  var musica = document.getElementById('festa-musica');
+  var botao = document.getElementById('festa-som');
+  var icone = botao.querySelector('i');
+  var MUDO = 'festa-musica-mudo', TEMPO = 'festa-musica-tempo';
+  var volume = {{ site.festivo.volume | default: 0.35 }};
+
+  function ler(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+  function gravar(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }
+
+  function atualizarBotao() {
+    var tocando = !musica.paused && !musica.muted;
+    icone.className = 'fas ' + (tocando ? 'fa-volume-up' : 'fa-volume-mute');
+    var rotulo = tocando ? 'Desligar música' : 'Ligar música';
+    botao.setAttribute('aria-label', rotulo);
+    botao.title = rotulo;
+    botao.classList.toggle('tocando', tocando);
+  }
+
+  musica.volume = volume;
+  // Continua do ponto em que parou ao trocar de página.
+  var t = parseFloat(ler('sessionStorage', TEMPO));
+  if (t > 0) musica.addEventListener('loadedmetadata', function () { musica.currentTime = t % (musica.duration || t + 1); }, { once: true });
+  setInterval(function () { if (!musica.paused && !musica.muted) gravar('sessionStorage', TEMPO, musica.currentTime); }, 1000);
+  window.addEventListener('pagehide', function () { gravar('sessionStorage', TEMPO, musica.currentTime); });
+
+  musica.addEventListener('play', atualizarBotao);
+  musica.addEventListener('pause', atualizarBotao);
+  musica.addEventListener('volumechange', atualizarBotao);
+
+  // Liga o som; se ainda estiver parada, dá play.
+  function comSom() {
+    musica.muted = false;
+    musica.play().catch(function () {
+      // Navegador recusou o som: volta a tocar no mudo para continuar pronta.
+      musica.muted = true;
+      musica.play().catch(function () {});
+    });
+  }
+
+  // Os navegadores bloqueiam som automático, mas permitem tocar no mudo.
+  // Então a música já começa (sem som) ao abrir a página, e o primeiro
+  // clique/toque/tecla só liga o som — que sai na hora, sem espera.
+  var EVENTOS = ['pointerdown', 'keydown', 'touchend'];
+  function aoInteragir(e) {
+    if (e.target.closest && e.target.closest('#festa-som')) return;
+    remover();
+    if (ler('localStorage', MUDO) !== '1') comSom();
+  }
+  function remover() {
+    EVENTOS.forEach(function (ev) { document.removeEventListener(ev, aoInteragir, true); });
+  }
+
+  if (ler('localStorage', MUDO) !== '1') {
+    musica.muted = false;
+    musica.play().catch(function () {
+      // Sem permissão para som: toca no mudo e espera a primeira interação.
+      musica.muted = true;
+      musica.play().catch(function () {});
+      EVENTOS.forEach(function (ev) { document.addEventListener(ev, aoInteragir, true); });
+    });
+  }
+
+  botao.addEventListener('click', function () {
+    remover();
+    if (musica.paused || musica.muted) { gravar('localStorage', MUDO, '0'); comSom(); }
+    else { gravar('localStorage', MUDO, '1'); musica.pause(); }
+  });
+
+  // Pausa a música se outro áudio/vídeo da página começar (ex.: versão em áudio de um post).
+  document.addEventListener('play', function (e) {
+    if (e.target !== musica && !musica.paused) musica.pause();
+  }, true);
+
+  atualizarBotao();
+})();
+</script>
+{% endunless %}{% endif %}
+{% if site.festivo.elfa.size > 0 %}<img id="festa-elfa" src="{{ site.festivo.elfa }}" alt="" width="150" height="150" loading="lazy" decoding="async" onerror="this.remove()">{% endif %}
+<div id="festa-treno" aria-hidden="true">
+  <svg viewBox="-60 0 360 92" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="festa-rena">
+        <path d="M6 30 q-6 -6 -2 -10" stroke="#5a3820" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="20" cy="30" rx="16" ry="8" fill="#7a4a2a"/>
+        <path d="M31 27 L40 14" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="44" cy="12" rx="7" ry="4.5" fill="#7a4a2a"/>
+        <path d="M40 8 l-3 -8 M38.5 4 l-5 -1 M44 8 l2 -8 M45 4 l4 -2" stroke="#4a2c16" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <g class="festa-pernas" stroke="#5a3820" stroke-width="3" stroke-linecap="round">
+          <path d="M30 35 l9 8"/><path d="M26 37 l5 10"/>
+          <path d="M12 36 l-9 6"/><path d="M15 37 l-5 9"/>
+        </g>
+        <path d="M30 24 q4 6 0 12" stroke="#d4af37" stroke-width="2.5" fill="none"/>
+      </g>
+    </defs>
+
+    <!-- rastro de brilhos -->
+    <g class="festa-rastro" fill="#ffd54a">
+      <circle cx="-8" cy="62" r="2.2"/><circle cx="-24" cy="56" r="1.6"/>
+      <circle cx="-38" cy="64" r="1.3"/><circle cx="-52" cy="58" r="1"/>
+    </g>
+
+    <!-- rédeas -->
+    <path d="M80 34 C110 44 140 56 162 58 L217 50 L272 42" stroke="#d4af37" stroke-width="1.4" fill="none"/>
+
+    <!-- renas -->
+    <g class="festa-galope" style="animation-delay:-.2s"><use href="#festa-rena" x="130" y="30"/></g>
+    <g class="festa-galope" style="animation-delay:-.1s"><use href="#festa-rena" x="185" y="22"/></g>
+    <g class="festa-galope"><use href="#festa-rena" x="240" y="14"/><circle cx="291" cy="27" r="2.6" fill="#ff2d2d"/></g>
+
+    <!-- trenó -->
+    <ellipse cx="26" cy="40" rx="13" ry="12" fill="#8b5a2b"/>
+    <path d="M22 30 q4 -6 8 0" stroke="#5e3b1b" stroke-width="2" fill="none"/>
+    <circle cx="56" cy="40" r="13" fill="#c8102e"/>
+    <path d="M68 38 L82 33" stroke="#c8102e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="61" cy="25" r="6.5" fill="#f5c9a6"/>
+    <path d="M55 27 q6 14 13 0 q-6 4 -13 0z" fill="#fff"/>
+    <path d="M53 21 L68 21 L50 7 z" fill="#c8102e"/>
+    <rect x="52" y="19" width="17" height="4" rx="2" fill="#fff"/>
+    <circle cx="50" cy="7" r="2.8" fill="#fff"/>
+    <path d="M12 46 H80 q14 0 16 14 l1 6 H24 q-12 0 -12 -20z" fill="#c8102e" stroke="#7a0a1c" stroke-width="1.5"/>
+    <path d="M14 47 H80" stroke="#d4af37" stroke-width="2.5"/>
+    <path d="M28 66 v10 M72 66 v10" stroke="#d4af37" stroke-width="2.5"/>
+    <path d="M6 78 H94 q10 0 12 -9" stroke="#d4af37" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('festa-on');
+
+  var bar = document.getElementById('festa-bar');
+  var CHAVE = 'festa-bar-fechada';
+
+  try { if (sessionStorage.getItem(CHAVE)) bar.hidden = true; } catch (e) {}
+
+  // Mantém o menu fixo logo abaixo da faixa enquanto ela estiver visível.
+  // O menu é buscado na hora, pois este script roda antes dele existir na página.
+  function posicionarMenu() {
+    var nav = document.querySelector('.cid-v9JxR6o3qO nav.navbar');
+    if (!nav) return;
+    if (bar.hidden) { nav.style.top = ''; return; }
+    var h = bar.offsetHeight;
+    nav.style.top = Math.max(0, h - window.scrollY) + 'px';
+  }
+  bar.querySelector('.festa-fechar').addEventListener('click', function () {
+    bar.hidden = true;
+    try { sessionStorage.setItem(CHAVE, '1'); } catch (e) {}
+    posicionarMenu();
+  });
+  window.addEventListener('scroll', posicionarMenu, { passive: true });
+  window.addEventListener('resize', posicionarMenu);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', posicionarMenu);
+  }
+  posicionarMenu();
+
+  // Neve com brilhos dourados (desligada para quem prefere menos movimento).
+  var canvas = document.getElementById('festa-canvas');
+  if (!canvas.getContext || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    canvas.remove();
+    return;
+  }
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W, H, flocos = [], rodando = false;
+
+  function novo(inicio) {
+    var ouro = Math.random() < 0.3;
+    return {
+      x: Math.random() * W,
+      y: inicio ? Math.random() * H : -10,
+      r: ouro ? 2 + Math.random() * 2.5 : 1.2 + Math.random() * 2.3,
+      vy: 0.35 + Math.random() * 0.7,
+      vx: -0.2 + Math.random() * 0.4,
+      fase: Math.random() * Math.PI * 2,
+      ouro: ouro
+    };
+  }
+  function redimensionar() {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var total = Math.round(Math.min(55, W / 28));
+    while (flocos.length < total) flocos.push(novo(true));
+    flocos.length = total;
+  }
+  function estrela(x, y, r) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - r * 2);
+    ctx.quadraticCurveTo(x, y, x + r * 2, y);
+    ctx.quadraticCurveTo(x, y, x, y + r * 2);
+    ctx.quadraticCurveTo(x, y, x - r * 2, y);
+    ctx.quadraticCurveTo(x, y, x, y - r * 2);
+    ctx.fill();
+  }
+  function quadro() {
+    if (!rodando) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flocos.length; i++) {
+      var f = flocos[i];
+      f.fase += 0.02;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.fase) * 0.3;
+      if (f.y > H + 10 || f.x < -20 || f.x > W + 20) { flocos[i] = novo(false); continue; }
+      if (f.ouro) {
+        ctx.globalAlpha = 0.55 + 0.45 * Math.abs(Math.sin(f.fase * 2));
+        ctx.fillStyle = '#ffd54a';
+        estrela(f.x, f.y, f.r);
+      } else {
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = '#eef4ff';
+        ctx.strokeStyle = 'rgba(120,150,190,.35)';
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(quadro);
+  }
+  function iniciar() { if (!rodando && !document.hidden) { rodando = true; requestAnimationFrame(quadro); } }
+  function parar() { rodando = false; }
+
+  redimensionar();
+  window.addEventListener('resize', redimensionar);
+  document.addEventListener('visibilitychange', function () { document.hidden ? parar() : iniciar(); });
+  iniciar();
+})();
+</script>
+{% endif %}

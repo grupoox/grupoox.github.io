@@ -4,6 +4,19 @@ permalink: ":title"
 img: "https://www.souox.com/assets/images/imagem-do-whatsapp-de-2025-11-17-s-16.16.53-b269961d.jpeg" #https://picsum.photos/600/363
 url: "https://www.souox.com"
 baseurl: "/"
+
+# Tema de fim de ano (Natal / Réveillon).
+# Para voltar ao visual normal, troque "ativo: true" por "ativo: false".
+# Campos vazios ("") mantêm o padrão do site.
+festivo:
+  ativo: true
+  mensagem: "🎄 O Grupo OX deseja Boas Festas e um 2027 de muitas conquistas! ✨"
+  logo: ""     # logo com gorro no menu, ex.: "https://www.souox.com/img/logo-ox-natal.png"
+  favicon: ""  # ícone da aba com gorro, ex.: "https://www.souox.com/img/favicon-natal.png"
+  imagem: ""   # imagem de compartilhamento (og:image) da home, ex.: "https://www.souox.com/img/og-natal.jpg"
+  elfa: "/img/elfa-dancante.gif"  # GIF no canto inferior esquerdo ("" para remover)
+  musica: "/midia/tokyo_machine-jingle%20bells.mp3"  # música de fundo em loop ("" para remover)
+  volume: 0.35  # volume da música, de 0 a 1
 markdown: kramdown
 # paginate: 10
 plugins:
